@@ -1,17 +1,20 @@
 #!/data/data/com.termux/files/usr/bin/bash
+set -e
 
 echo "🔧 Installing kikitzy_tools..."
 sleep 1
 
+# Update & install dependency
 pkg update -y
 pkg install -y python git nano curl
 
-# storage optional (tidak boleh menghentikan proses)
-termux-setup-storage || true
+# Akses storage
+termux-setup-storage
 
 BASE="$HOME/tools"
 BIN="$PREFIX/bin"
 
+# Buat folder tools
 mkdir -p "$BASE"
 
 echo "📥 Downloading files..."
@@ -21,13 +24,11 @@ curl -fsSL https://raw.githubusercontent.com/greelynn9-cpu/kikitzy_tools/main/us
 curl -fsSL https://raw.githubusercontent.com/greelynn9-cpu/kikitzy_tools/main/empas_stock.json -o "$BASE/empas_stock.json"
 
 chmod +x "$BASE/akun_tools.py"
-
-# PAKSA buat command
-rm -f "$BIN/tools_cek"
-ln -s "$BASE/akun_tools.py" "$BIN/tools_cek"
+ln -sf "$BASE/akun_tools.py" "$BIN/tools_cek"
 
 echo ""
 echo "✅ INSTALL SELESAI"
-echo "▶ Tutup Termux, buka lagi"
-echo "▶ Lalu ketik: tools_cek"
+echo "▶ Jalankan tools dengan perintah:"
+echo ""
+echo "tools_cek"
 echo ""
